@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>منصة نجم الدين حمادي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+
+  background:
+  radial-gradient(circle at top right,#5b21b6 0%,#050816 35%),
+  radial-gradient(circle at bottom left,#1d4ed8 0%,#020617 30%);
+
+  background-color:#020617;
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+
+  width:100%;
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+
+}
+
+.logo{
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+}
+
+.logo img{
+
+  width:75px;
+  height:75px;
+  object-fit:contain;
+  border-radius:50%;
+
+}
+
+.logo-text h2{
+
+  font-size:30px;
+  font-weight:900;
+
+}
+
+.logo-text p{
+
+  color:#cbd5e1;
+  font-size:15px;
+
+}
+
+.nav-links{
+
+  display:flex;
+  gap:25px;
+  list-style:none;
+
+}
+
+.nav-links li{
+
+  cursor:pointer;
+  transition:.3s;
+  font-weight:700;
+
+}
+
+.nav-links li:hover{
+
+  color:#8b5cf6;
+
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+  width:90%;
+  max-width:1300px;
+  margin:auto;
+  text-align:center;
+  padding-top:50px;
+
+}
+
+.hero-logo{
+
+  width:180px;
+  margin-bottom:20px;
+  animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+.hero h1{
+
+  font-size:85px;
+  font-weight:900;
+  margin-bottom:20px;
+
+}
+
+.main-text{
+
+  font-size:38px;
+  color:#facc15;
+  margin-bottom:15px;
+  font-weight:700;
+
+}
+
+.sub-text{
+
+  color:#cbd5e1;
+  font-size:22px;
+  margin-bottom:40px;
+
+}
+
+/* =========================
+   YEARS
+========================= */
+
+.years{
+
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:60px;
+
+}
+
+.year-btn{
+
+  background:#111827;
+  border:none;
+  color:white;
+  padding:14px 24px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.3s;
+  font-size:16px;
+  font-weight:bold;
+
+}
+
+.year-btn:hover,
+.active{
+
+  background:#7c3aed;
+  transform:translateY(-3px);
+
+}
+
+/* =========================
+   SUBJECTS
+========================= */
+
+.subjects{
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-bottom:60px;
+
+}
+
+.card{
+
+  background:linear-gradient(
+  145deg,
+  rgba(255,255,255,.05),
+  rgba(255,255,255,.02)
+  );
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:25px;
+
+  padding:35px;
+
+  transition:.4s;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+.card:hover{
+
+  transform:translateY(-12px) scale(1.02);
+
+  border-color:#8b5cf6;
+
+  box-shadow:0 0 35px rgba(139,92,246,.35);
+
+}
+
+.icon{
+
+  width:90px;
+  height:90px;
+  margin:auto;
+  margin-bottom:20px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:38px;
+  background:#7c3aed;
+
+}
+
+.card h2{
+
+  font-size:35px;
+  margin-bottom:15px;
+
+}
+
+.card p{
+
+  color:#cbd5e1;
+  line-height:1.8;
+
+}
+
+/* =========================
+   SUBJECT PAGES
+========================= */
+
+.subject-page{
+
+  display:none;
+  padding:60px 8%;
+  text-align:center;
+
+}
+
+.subject-page h1{
+
+  font-size:60px;
+  margin-bottom:40px;
+
+}
+
+.back-btn{
+
+  background:#7c3aed;
+  color:white;
+  border:none;
+  padding:14px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  margin-bottom:40px;
+  font-size:16px;
+  transition:.3s;
+
+}
+
+.back-btn:hover{
+
+  background:#8b5cf6;
+
+}
+
+.files{
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+
+}
+
+.file-card{
+
+  background:#111827;
+  padding:35px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,.08);
+
+}
+
+.file-card i{
+
+  font-size:60px;
+  color:#8b5cf6;
+  margin-bottom:20px;
+
+}
+
+.file-card h3{
+
+  margin-bottom:20px;
+  font-size:28px;
+
+}
+
+.file-card a{
+
+  display:inline-block;
+  margin-top:15px;
+  background:#7c3aed;
+  color:white;
+  padding:12px 20px;
+  border-radius:12px;
+  text-decoration:none;
+  transition:.3s;
+
+}
+
+.file-card a:hover{
+
+  background:#8b5cf6;
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+  text-align:center;
+  padding:30px;
+  color:#cbd5e1;
+  border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+  nav{
+
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+
+  }
+
+  .nav-links{
+
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+
+  }
+
+  .hero h1{
+
+    font-size:55px;
+
+  }
+
+  .main-text{
+
+    font-size:28px;
+
+  }
+
+  .sub-text{
+
+    font-size:18px;
+
+  }
+
+  .subject-page h1{
+
+    font-size:40px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+  <div class="logo">
+
+    <!-- ضع صورة الشعار بنفس اسم logo.png -->
+
+    <img src="logo.png" alt="logo">
+
+    <div class="logo-text">
+
+      <h2>نجم الدين حمادي</h2>
+
+      <p>التعليم هو مفتاح المستقبل</p>
+
+    </div>
+
+  </div>
+
+  <ul class="nav-links">
+
+    <li><i class="fa-solid fa-house"></i> الرئيسية</li>
+
+    <li><i class="fa-solid fa-folder"></i> المواد</li>
+
+    <li><i class="fa-solid fa-star"></i> ملفات مميزة</li>
+
+    <li><i class="fa-solid fa-heart"></i> المفضلة</li>
+
+    <li><i class="fa-solid fa-gear"></i> الإعدادات</li>
+
+  </ul>
+
+</nav>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <img src="logo.png" class="hero-logo" alt="logo">
+
+  <h1>المنصة التعليمية</h1>
+
+  <div class="main-text">
+
+    التعليم هو مفتاح المستقبل
+
+  </div>
+
+  <div class="sub-text">
+
+    تعلم بسهولة، وارتق بثقة
+
+  </div>
+
+  <!-- YEARS -->
+
+  <div class="years">
+
+    <button class="year-btn active">السنة الأولى</button>
+
+    <button class="year-btn">السنة الثانية</button>
+
+    <button class="year-btn">السنة الثالثة</button>
+
+    <button class="year-btn">السنة الرابعة</button>
+
+    <button class="year-btn">السنة الخامسة</button>
+
+    <button class="year-btn">السنة السادسة</button>
+
+  </div>
+
+  <!-- SUBJECTS -->
+
+  <div class="subjects">
+
+    <div class="card" onclick="showSubject('reading-page')">
+
+      <div class="icon">
+
+        <i class="fa-solid fa-book-open"></i>
+
+      </div>
+
+      <h2>القراءة</h2>
+
+      <p>ملفات وموارد خاصة بمادة القراءة</p>
+
+    </div>
+
+    <div class="card" onclick="showSubject('math-page')">
+
+      <div class="icon">
+
+        <i class="fa-solid fa-calculator"></i>
+
+      </div>
+
+      <h2>الرياضيات</h2>
+
+      <p>ملفات وموارد خاصة بمادة الرياضيات</p>
+
+    </div>
+
+    <div class="card" onclick="showSubject('science-page')">
+
+      <div class="icon">
+
+        <i class="fa-solid fa-flask"></i>
+
+      </div>
+
+      <h2>الإيقاظ العلمي</h2>
+
+      <p>ملفات وموارد خاصة بالإيقاظ العلمي</p>
+
+    </div>
+
+    <div class="card" onclick="showSubject('islamic-page')">
+
+      <div class="icon">
+
+        <i class="fa-solid fa-mosque"></i>
+
+      </div>
+
+      <h2>التربية الإسلامية</h2>
+
+      <p>ملفات وموارد خاصة بالتربية الإسلامية</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     READING PAGE
+========================= -->
+
+<div id="reading-page" class="subject-page">
+
+  <button onclick="goHome()" class="back-btn">
+
+    ← رجوع للرئيسية
+
+  </button>
+
+  <h1>📚 مادة القراءة</h1>
+
+</div>
+
+<!-- =========================
+     MATH PAGE
+========================= -->
+
+<div id="math-page" class="subject-page">
+
+  <button onclick="goHome()" class="back-btn">
+
+    ← رجوع للرئيسية
+
+  </button>
+
+  <h1>📘 مادة الرياضيات</h1>
+
+</div>
+
+<!-- =========================
+     SCIENCE PAGE
+========================= -->
+
+<div id="science-page" class="subject-page">
+
+  <button onclick="goHome()" class="back-btn">
+
+    ← رجوع للرئيسية
+
+  </button>
+
+  <h1>🧪 الإيقاظ العلمي</h1>
+
+</div>
+
+<!-- =========================
+     ISLAMIC PAGE
+========================= -->
+
+<div id="islamic-page" class="subject-page">
+
+  <button onclick="goHome()" class="back-btn">
+
+    ← رجوع للرئيسية
+
+  </button>
+
+  <h1>🕌 التربية الإسلامية</h1>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  © 2026 منصة نجم الدين حمادي - جميع الحقوق محفوظة
+
+</footer>
+
+<script>
+
+/* YEARS BUTTONS */
+
+const buttons = document.querySelectorAll(".year-btn");
+
+buttons.forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    buttons.forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+  });
+
+});
+
+/* SHOW SUBJECT */
+
+function showSubject(subject){
+
+  document.querySelector(".hero").style.display = "none";
+
+  document.querySelectorAll(".subject-page").forEach(page => {
+
+    page.style.display = "none";
+
+  });
+
+  document.getElementById(subject).style.display = "block";
+
+}
+
+/* BACK HOME */
+
+function goHome(){
+
+  document.querySelector(".hero").style.display = "block";
+
+  document.querySelectorAll(".subject-page").forEach(page => {
+
+    page.style.display = "none";
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
